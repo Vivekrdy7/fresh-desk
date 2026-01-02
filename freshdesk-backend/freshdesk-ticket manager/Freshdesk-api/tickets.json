@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "subject": "Cannot login",
+    "description": "User unable to login with correct password",
+    "status": 2,
+    "priority": 3,
+    "email": "user1@example.com"
+  },
+  {
+    "id": 2,
+    "subject": "Payment failed",
+    "description": "Transaction failed but money deducted",
+    "status": 2,
+    "priority": 4,
+    "email": "user2@example.com"
+  }
+]

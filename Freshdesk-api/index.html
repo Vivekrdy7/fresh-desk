@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Freshdesk Ticket Manager</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script>
+if (!localStorage.getItem("fd_loggedIn")) {
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+body{
+  margin:0;
+  background:#f4f5f7;
+  font-family:Poppins, sans-serif;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(90deg,#020617,#111827);
+  color:#e5e7eb;
+  padding:14px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* LAYOUT */
+.layout{display:flex;height:calc(100vh - 60px);}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;
+  background:#020617;
+  color:#e5e7eb;
+  padding:14px;
+}
+.sidebar button{
+  width:100%;
+  background:none;
+  border:none;
+  color:#e5e7eb;
+  padding:10px;
+  margin-bottom:8px;
+  text-align:left;
+  border-radius:10px;
+}
+.sidebar button.active,
+.sidebar button:hover{
+  background:#052e16;
+  color:#39ff14;
+}
+
+/* CONTENT */
+.content{flex:1;padding:20px;overflow:auto;}
+
+/* CARD HEADERS */
+.card-header-custom{
+  background:#111827;
+  color:#e5e7eb;
+  font-weight:600;
+  padding:10px 14px;
+  border-radius:12px 12px 0 0;
+  border-bottom:2px solid #39ff14;
+}
+
+/* CARDS */
+.card{
+  border-radius:12px;
+  border:none;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.section{display:none;}
+.section.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h4 class="mb-0">Freshdesk Ticket Manager</h4>
+  <button onclick="logout()" class="btn btn-outline-light btn-sm">
+    Logout
+  </button>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <button class="active" onclick="show('tickets',this)">Tickets</button>
+    <button onclick="show('contacts',this)">Contacts</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- TICKETS -->
+    <div id="tickets" class="section active">
+      <div class="row">
+
+        <!-- FORM -->
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header-custom">Create / Edit Ticket</div>
+            <div class="card-body">
+              <select id="ticketEmail" class="form-select mb-2"></select>
+              <input id="ticketSubject" class="form-control mb-2" placeholder="Subject">
+              <textarea id="ticketDesc" class="form-control mb-2" placeholder="Description"></textarea>
+              <button onclick="saveTicket()" class="btn btn-success w-100">Save Ticket</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIST + DETAILS -->
+        <div class="col-md-8">
+          <div class="card mb-3">
+            <div class="card-header-custom">Tickets List</div>
+            <div class="card-body">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Subject</th><th>Contact</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketsTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-custom">Ticket Details</div>
+            <div class="card-body">
+              <table class="table table-bordered">
+                <tbody id="ticketDetails">
+                  <tr><td class="text-muted">Click View to see details</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACTS -->
+    <div id="contacts" class="section">
+      <div class="row">
+
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header-custom">Add Contact</div>
+            <div class="card-body">
+              <input id="cName" class="form-control mb-2" placeholder="Name">
+              <input id="cEmail" class="form-control mb-2" placeholder="Email">
+              <input id="cPhone" class="form-control mb-2" placeholder="Phone">
+              <button onclick="addContact()" class="btn btn-primary w-100">Add Contact</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card mb-3">
+            <div class="card-header-custom">Contacts List</div>
+            <div class="card-body">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="contactsTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-custom">Contact Details</div>
+            <div class="card-body">
+              <table class="table table-bordered">
+                <tbody id="contactDetails">
+                  <tr><td class="text-muted">Click View to see details</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+</script>
+
+</body>
+</html>

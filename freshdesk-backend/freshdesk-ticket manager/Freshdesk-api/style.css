@@ -1,0 +1,96 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f4f6fb;
+  margin: 0;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  color: white;
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  height: calc(100vh - 64px);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: white;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: #2563eb;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* CARDS */
+.card-box {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TABLE */
+table {
+  width: 100%;
+}
+
+thead {
+  background: #eef2ff;
+}
+
+th, td {
+  padding: 10px;
+}
+
+/* BUTTON */
+.btn-primary-custom {
+  background: #22c55e;
+  border: none;
+  color: black;
+  font-weight: 600;
+}
+
+/* HIDE */
+.section {
+  display: none;
+}
+.section.active {
+  display: block;
+}
